@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐼 Sorry My Panda</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#ffe6f0,#ffd1dc);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:360px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{color:#d6336c}
+
+.msg{
+    background:#fff0f5;
+    padding:12px;
+    border-radius:12px;
+    margin:15px 0;
+    font-weight:bold;
+    color:#8a2b4a;
+}
+
+.buttons{
+    position:relative;
+    height:120px;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    position:absolute;
+    transition:0.2s;
+    font-weight:bold;
+}
+
+#accept{
+    background:#28a745;
+    color:white;
+    left:20px;
+}
+
+#reject{
+    background:#dc3545;
+    color:white;
+    right:20px;
+}
+
+#result{
+    margin-top:15px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Sorry My Dear Panda 🐼</h1>
+
+    <div class="msg">
+        💔 I am really sorry for teasing you 💔<br><br>
+        😔 And because of me you got <b>0 marks in the paper</b><br>
+        📉 I feel so guilty for this mistake<br><br>
+        💖 Please forgive me my Panda 💖
+    </div>
+
+    <div class="buttons">
+        <button id="accept">❤️ Accept</button>
+        <button id="reject">😤 Not Accept</button>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<script>
+const accept = document.getElementById("accept");
+const reject = document.getElementById("reject");
+const result = document.getElementById("result");
+
+// move button away
+function moveBtn(){
+    let x = Math.random()*200 - 100;
+    let y = Math.random()*80 - 40;
+    reject.style.transform = `translate(${x}px,${y}px)`;
+}
+
+// Not Accept behavior
+reject.addEventListener("mouseover", moveBtn);
+
+reject.addEventListener("click", function(e){
+    e.preventDefault();
+    moveBtn();
+});
+
+// Accept behavior
+accept.addEventListener("click", function(){
+
+    result.innerHTML = "🎉 CONGRATULATIONS! Panda forgave you 💖🐼";
+
+    confetti({
+        particleCount: 250,
+        spread: 100,
+        origin: { y: 0.6 }
+    });
+
+    setTimeout(()=>{
+        confetti({
+            particleCount: 200,
+            spread: 160
+        });
+    },500);
+
+});
+</script>
+
+</body>
+</html>
